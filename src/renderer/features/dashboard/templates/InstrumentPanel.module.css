@@ -1,0 +1,179 @@
+.panel {
+  --accent: var(--color-primary);
+  --track: color-mix(in srgb, var(--color-text) 10%, transparent);
+  container-type: inline-size;
+  display: grid;
+  gap: 18px;
+  max-width: 1100px;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.header,
+.card dl,
+.card h2,
+.glance dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.header,
+.panel dt,
+.panel small {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.header [role='status'] {
+  margin: 0;
+  max-width: 100%;
+}
+
+.pair,
+.strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card,
+.strip {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+
+.card {
+  padding: clamp(16px, 3cqi, 30px);
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    ),
+    var(--color-bg-card);
+}
+
+.card:last-child {
+  --accent: var(--color-info);
+}
+.card h2,
+.glance h2 {
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.card h2 svg {
+  color: var(--accent);
+}
+.dial {
+  width: min(100%, 32cqi, 316px);
+  margin: 8px auto;
+  position: relative;
+  container-type: inline-size;
+}
+.dial svg {
+  width: 100%;
+  color: color-mix(in srgb, var(--color-text) 38%, transparent);
+}
+.dial strong {
+  position: absolute;
+  inset: 15% 0 0;
+  display: grid;
+  place-items: center;
+  font-size: 20cqi;
+}
+.panel strong {
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.panel small {
+  margin-inline-start: 0.25em;
+  letter-spacing: normal;
+}
+.panel strong small {
+  font-size: 0.42em;
+}
+.card dl {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+.panel dd {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.strip {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--color-border);
+}
+.strip > div {
+  padding: 20px 8px;
+  background: var(--color-bg-card);
+  text-align: center;
+}
+.strip dd {
+  margin-top: 4px;
+}
+.glance {
+  text-align: center;
+  padding-block: clamp(24px, 6cqi, 72px);
+}
+.glance strong {
+  display: block;
+  font-size: clamp(60px, 17cqi, 148px);
+}
+.bar {
+  margin: 20px auto 32px;
+  width: min(90%, 360px);
+  background: var(--track);
+  mask: repeating-linear-gradient(
+    to right,
+    black 0 calc(4% - 3px),
+    transparent 0 4%
+  );
+}
+.bar div {
+  background: var(--accent);
+  height: 14px;
+}
+.glance dl {
+  justify-content: center;
+  gap: 16px 56px;
+}
+@container (max-width: 600px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strip > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .card dl {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@container (max-width: 460px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dial {
+    width: min(100%, 208px);
+  }
+}
+.panel [data-tone='warning'] {
+  --accent: var(--color-warning);
+}
+.panel [data-tone='critical'] {
+  --accent: var(--color-error);
+}
+.panel [data-tone='critical'] h2 {
+  color: color-mix(in srgb, var(--accent) 62%, var(--color-text));
+}
