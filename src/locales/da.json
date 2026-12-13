@@ -88,6 +88,8 @@
         "templateInputUpsOutput": "Power Flow",
         "templateInputUpsOutputDesc": "Three-stage power flow visualization",
         "templateMinimalGlance": "Minimal Glance",
+        "templateTwinGauges": "To målere",
+        "templateTwinGaugesDesc": "Batteriniveau og belastning samt spænding og frekvens",
         "templateMinimalGlanceDesc": "Single large metric for quick checks",
         "healthOverall": "Overall Health",
         "systemNormal": "System Normal",

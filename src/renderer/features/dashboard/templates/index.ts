@@ -1,3 +1,4 @@
+import { TwinGaugesTemplate } from './TwinGaugesTemplate';
 import { registerTemplate } from '../index';
 import { DefaultTemplate } from './DefaultTemplate';
 import { CardOverviewTemplate } from './CardOverviewTemplate';
@@ -64,4 +65,13 @@ registerTemplate(
     description: 'dashboard.templateMinimalGlanceDesc',
   },
   MinimalGlanceTemplate,
+);
+
+registerTemplate(
+  {
+    id: 'twin-gauges',
+    name: 'dashboard.templateTwinGauges',
+    description: 'dashboard.templateTwinGaugesDesc',
+  },
+  TwinGaugesTemplate,
 );

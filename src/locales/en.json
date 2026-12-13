@@ -76,6 +76,8 @@
         "templateInputUpsOutput": "Power Flow",
         "templateInputUpsOutputDesc": "Three-stage power flow visualization",
         "templateMinimalGlance": "Minimal Glance",
+        "templateTwinGauges": "Twin Gauges",
+        "templateTwinGaugesDesc": "Battery and load gauges with voltage and frequency readings",
         "templateMinimalGlanceDesc": "Single large metric for quick checks",
         "healthOverall": "Overall Health",
         "systemNormal": "System Normal",

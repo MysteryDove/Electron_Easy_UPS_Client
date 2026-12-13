@@ -88,6 +88,8 @@
         "templateInputUpsOutput": "Power Flow",
         "templateInputUpsOutputDesc": "Three-stage power flow visualization",
         "templateMinimalGlance": "Minimal Glance",
+        "templateTwinGauges": "Doppio quadrante",
+        "templateTwinGaugesDesc": "Carica della batteria e carico UPS, tensione e frequenza",
         "templateMinimalGlanceDesc": "Single large metric for quick checks",
         "healthOverall": "Overall Health",
         "systemNormal": "System Normal",

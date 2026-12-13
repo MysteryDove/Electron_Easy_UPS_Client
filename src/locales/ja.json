@@ -88,6 +88,8 @@
         "templateInputUpsOutput": "Power Flow",
         "templateInputUpsOutputDesc": "Three-stage power flow visualization",
         "templateMinimalGlance": "Minimal Glance",
+        "templateTwinGauges": "ツインメーター",
+        "templateTwinGaugesDesc": "バッテリー残量と負荷率を電圧・周波数とともに表示",
         "templateMinimalGlanceDesc": "Single large metric for quick checks",
         "healthOverall": "Overall Health",
         "systemNormal": "System Normal",

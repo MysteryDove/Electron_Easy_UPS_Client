@@ -88,6 +88,8 @@
         "templateInputUpsOutput": "Power Flow",
         "templateInputUpsOutputDesc": "Three-stage power flow visualization",
         "templateMinimalGlance": "Minimal Glance",
+        "templateTwinGauges": "Dwa wskaźniki",
+        "templateTwinGaugesDesc": "Stan baterii i obciążenie oraz napięcie i częstotliwość",
         "templateMinimalGlanceDesc": "Single large metric for quick checks",
         "healthOverall": "Overall Health",
         "systemNormal": "System Normal",
