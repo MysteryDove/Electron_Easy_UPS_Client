@@ -313,7 +313,13 @@ export function SetupWizardPage() {
     return fallback;
   }, [t]);
 
-  const handleTestConnection = useCallback(async () => {
+  const [loginDenied, setLoginDenied] = useState(false);
+  const handleTestConnection = useCallback(async (readOnly = false) => {
+    setLoginDenied(false);
+    if (readOnly) {
+      setUsername('');
+      setPassword('');
+    }
     setTestStatus('testing');
     setTestError(null);
     setUpsDescription(null);
@@ -322,8 +328,8 @@ export function SetupWizardPage() {
       const result = await testConnection({
         host,
         port,
-        username: username || undefined,
-        password: password || undefined,
+        username: readOnly ? undefined : username || undefined,
+        password: readOnly ? undefined : password || undefined,
         upsName,
       });
 
@@ -343,13 +349,14 @@ export function SetupWizardPage() {
         setMapping(newMapping);
       } else {
         setTestStatus('error');
+        setLoginDenied(result.loginDenied === true);
         setTestError(result.error ?? t('wizard.connectionTestFailed', 'Connection test failed'));
       }
     } catch (err) {
       setTestStatus('error');
       setTestError(err instanceof Error ? err.message : t('wizard.unexpectedError', 'Unexpected error'));
     }
-  }, [host, port, username, password, upsName]);
+  }, [host, port, username, password, upsName, testConnection, t, setTestStatus, setTestError, setUpsDescription]);
 
   const handleComplete = useCallback(async () => {
     setCompleting(true);
@@ -1042,6 +1049,7 @@ export function SetupWizardPage() {
               </label>
               <UiInput
                 id="wiz-host"
+                disabled={testStatus === 'testing'}
                 className="form-input"
                 type="text"
                 value={host}
@@ -1058,6 +1066,7 @@ export function SetupWizardPage() {
               </label>
               <UiInput
                 id="wiz-port"
+                disabled={testStatus === 'testing'}
                 className="form-input"
                 type="number"
                 value={port}
@@ -1078,6 +1087,7 @@ export function SetupWizardPage() {
               </label>
               <UiInput
                 id="wiz-user"
+                disabled={testStatus === 'testing'}
                 className="form-input"
                 type="text"
                 value={username}
@@ -1094,6 +1104,7 @@ export function SetupWizardPage() {
               </label>
               <UiInput
                 id="wiz-pass"
+                disabled={testStatus === 'testing'}
                 className="form-input"
                 type="password"
                 value={password}
@@ -1112,6 +1123,7 @@ export function SetupWizardPage() {
             </label>
             <UiInput
               id="wiz-ups"
+              disabled={testStatus === 'testing'}
               className="form-input"
               type="text"
               value={upsName}
@@ -1137,14 +1149,24 @@ export function SetupWizardPage() {
         {testStatus === 'error' && testError && (
           <div className="wizard-feedback wizard-feedback--error">
             <span className="feedback-icon"><XCircle size={20} /></span>
-            <span>{testError}</span>
+            <div>
+              <div>{testError}</div>
+              {mode === 'directNut' && loginDenied && (
+                <UiButton
+                  className="btn btn--secondary"
+                  onClick={() => handleTestConnection(true)}
+                >
+                  {t('wizard.retryReadOnly', 'Clear credentials and retry read-only')}
+                </UiButton>
+              )}
+            </div>
           </div>
         )}
 
         <div className="wizard-actions">
           <UiButton
             className="btn btn--secondary"
-            onClick={handleTestConnection}
+            onClick={() => handleTestConnection()}
             disabled={testStatus === 'testing' || !host || !upsName}
           >
             {testStatus === 'testing' ? (

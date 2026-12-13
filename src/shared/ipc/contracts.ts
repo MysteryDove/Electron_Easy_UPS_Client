@@ -81,6 +81,7 @@ export type WizardTestConnectionPayload = {
 };
 
 export type WizardTestConnectionResult = {
+  loginDenied?: boolean;
   success: boolean;
   error?: string;
   upsDescription?: string;

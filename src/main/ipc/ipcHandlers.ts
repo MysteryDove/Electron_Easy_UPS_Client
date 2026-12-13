@@ -6,7 +6,7 @@ import type {
   TelemetryMinMaxRangePayload,
   TelemetryRepository,
 } from '../db/telemetryRepository';
-import { NutClient } from '../nut/nutClient';
+import { NutClient, NutLoginDeniedError } from '../nut/nutClient';
 import type { NutPollingService } from '../nut/nutPollingService';
 import type { WizardProvisioningService } from '../nut/wizardProvisioningService';
 import type { BatterySafetyService } from '../system/batterySafetyService';
@@ -373,7 +373,11 @@ async function handleWizardTestConnection(
         : t('wizard.connectionUnknownError', {
           defaultValue: 'Unknown connection error',
         });
-    return { success: false, error: message };
+    return {
+      success: false,
+      error: message,
+      loginDenied: error instanceof NutLoginDeniedError,
+    };
   } finally {
     await testClient.close().catch(() => {
       /* ignore close errors */

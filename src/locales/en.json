@@ -227,6 +227,7 @@
         "connectionTestFailed": "Connection test failed",
         "connectionUnknownError": "Unknown connection error",
         "unexpectedError": "Unexpected error",
+        "retryReadOnly": "Clear credentials and retry read-only",
         "testConnection": "Test Connection",
         "testing": "Testing...",
         "continueToMapping": "Continue to Mapping",

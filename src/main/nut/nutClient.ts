@@ -18,6 +18,10 @@ export type NutConnectionOptions = {
 
 export class NutProtocolError extends Error { }
 
+export class NutLoginDeniedError extends NutProtocolError {
+  override name = 'NutLoginDeniedError';
+}
+
 export class NutClient {
   private socket: net.Socket | null = null;
   private buffer = '';
@@ -59,21 +63,15 @@ export class NutClient {
     this.socket = socket;
 
     if (options.username) {
-      await this.executeSimpleCommand(
-        `USERNAME ${formatCommandToken(options.username)}`,
-      );
+      await this.executeSimpleCommand('USERNAME', options.username);
     }
 
     if (options.password) {
-      await this.executeSimpleCommand(
-        `PASSWORD ${formatCommandToken(options.password)}`,
-      );
+      await this.executeSimpleCommand('PASSWORD', options.password);
     }
 
     if (options.username || options.password) {
-      await this.executeSimpleCommand(
-        `LOGIN ${formatCommandToken(options.upsName)}`,
-      );
+      await this.executeSimpleCommand('LOGIN', options.upsName);
     }
   }
 
@@ -201,12 +199,21 @@ export class NutClient {
     });
   }
 
-  private async executeSimpleCommand(command: string): Promise<void> {
+  private async executeSimpleCommand(
+    verb: 'USERNAME' | 'PASSWORD' | 'LOGIN',
+    value: string,
+  ): Promise<void> {
     await this.enqueue(async () => {
-      await this.writeLine(command);
+      await this.writeLine(`${verb} ${formatCommandToken(value)}`);
       const line = await this.readLine(this.timeoutMs);
       if (!line.startsWith('OK')) {
-        throw new NutProtocolError(`Command "${command}" failed with ${line}`);
+        // Never include credentials or arbitrary server echoes in the UI.
+        const code = /^ERR [A-Z0-9-]+$/.test(line) ? line : 'Unexpected response';
+        const message = `${verb} failed: ${code}`;
+        if (verb === 'LOGIN' && code === 'ERR ACCESS-DENIED') {
+          throw new NutLoginDeniedError(message);
+        }
+        throw new NutProtocolError(message);
       }
     });
   }

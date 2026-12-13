@@ -103,6 +103,7 @@
         "connectTitle": "连接到 UPS",
         "connectSubtitle": "配置您的 NUT 服务器连接以开始。",
         "testSuccess": "连接成功",
+        "retryReadOnly": "清空账号和密码，以只读方式重试",
         "testConnection": "测试连接",
         "testing": "测试中...",
         "continueToMapping": "继续执行数据映射",
